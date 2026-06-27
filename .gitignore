@@ -1,0 +1,7 @@
+venv/
+.buildozer/
+.idea/
+__pycache__/
+*.pyc
+output/*.json
+sample_output.json
