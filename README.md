@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Tes Kemampuan Bahasa Inggris
 git add .
 git status
@@ -77,3 +78,7 @@ Contoh nama file keluaran:
 sample_output.json
 
 File tersebut berisi daftar soal dan kategori yang berhasil dikenali oleh program.
+=======
+# TesKemampuanBahasaInggris
+This is a sort of a good habit to evaluate myself talking with my shadow
+>>>>>>> 4bcd292b1c3f49f8b90654fe6bc12a8093117370
