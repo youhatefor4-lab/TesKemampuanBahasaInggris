@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    env:
+      ANDROID_HOME: ${{ runner.temp }}/android-sdk
+      ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
 
     steps:
       - name: Checkout repository
@@ -23,6 +26,11 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ""
 
       - name: Install system dependencies
         run: |
@@ -41,6 +49,27 @@ jobs:
 
       - name: Build APK
         run: |
+          sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          sdkmanager_path="$(command -v sdkmanager)"
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$sdkmanager_path" > "$ANDROID_HOME/tools/bin/sdkmanager"
+          chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          spec = Path("buildozer.spec")
+          contents = spec.read_text()
+          contents = contents.replace(
+              "[app]\n",
+              "[app]\n"
+              f"android.sdk_path = {os.environ['ANDROID_HOME']}\n"
+              "android.skip_update = True\n"
+              "android.api = 36\n",
+              1,
+          )
+          spec.write_text(contents)
+          PY
           buildozer -v android debug
 
       - name: Upload APK

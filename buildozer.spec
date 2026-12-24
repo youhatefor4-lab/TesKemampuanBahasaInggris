@@ -109,9 +109,6 @@ fullscreen = 0
 # (int) Android SDK version to use
 #android.sdk = 20
 
-# (str) Android build-tools version
-android.build_tools_version = 35.0.0
-
 # (str) Android NDK version to use
 #android.ndk = 23b
 
