@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 # Tes Kemampuan Bahasa Inggris
-git add .
-git status
 ## Tujuan
 
 Program ini dibuat sebagai sarana belajar mandiri dan eksplorasi sederhana dalam bidang pengolahan teks dan analisis soal bahasa Inggris. Secara pribadi, proyek ini juga berfungsi sebagai cara menyibukkan diri dengan kegiatan yang produktif, yaitu mempelajari cara kerja program komputer dalam membaca, mengelompokkan, dan menganalisis soal-soal bahasa Inggris secara otomatis.
@@ -78,7 +75,14 @@ Contoh nama file keluaran:
 sample_output.json
 
 File tersebut berisi daftar soal dan kategori yang berhasil dikenali oleh program.
-=======
-# TesKemampuanBahasaInggris
-This is a sort of a good habit to evaluate myself talking with my shadow
->>>>>>> 4bcd292b1c3f49f8b90654fe6bc12a8093117370
+
+## Build APK Android
+
+Proyek dapat dibangun otomatis melalui GitHub Actions:
+
+1. Push perubahan ke branch `main`.
+2. Buka tab `Actions` pada repository GitHub.
+3. Jalankan workflow `Build Android APK` atau tunggu build otomatis selesai.
+4. Unduh APK dari bagian `Artifacts`.
+
+APK yang dihasilkan mendukung arsitektur `arm64-v8a` dan `armeabi-v7a`.
