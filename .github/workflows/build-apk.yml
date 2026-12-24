@@ -53,9 +53,12 @@ jobs:
         run: |
           sdkmanager --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
           sdkmanager_path="$(command -v sdkmanager)"
+          avdmanager_path="$(command -v avdmanager)"
           mkdir -p "$ANDROID_HOME/tools/bin"
           printf '#!/bin/sh\nexec "%s" "$@"\n' "$sdkmanager_path" > "$ANDROID_HOME/tools/bin/sdkmanager"
+          printf '#!/bin/sh\nexec "%s" "$@"\n' "$avdmanager_path" > "$ANDROID_HOME/tools/bin/avdmanager"
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
+          chmod +x "$ANDROID_HOME/tools/bin/avdmanager"
           python - <<'PY'
           import os
           from pathlib import Path
